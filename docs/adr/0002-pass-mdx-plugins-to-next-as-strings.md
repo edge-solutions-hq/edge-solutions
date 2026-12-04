@@ -1,7 +1,5 @@
 # 2. Pass MDX plugins to Next as strings
 
-Status: accepted
-
 ## Context
 
 Next builds with Turbopack. Turbopack passes loader options across a process boundary, so they must be serializable. An imported remark or rehype plugin is a function and breaks the build.

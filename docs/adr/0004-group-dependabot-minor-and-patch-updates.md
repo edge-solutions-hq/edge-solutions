@@ -1,7 +1,5 @@
 # 4. Group Dependabot minor and patch updates
 
-Status: accepted
-
 ## Context
 
 Every dependency PR runs the full CI gate and needs its own review, so routine bumps are batched to keep PR and CI noise down.

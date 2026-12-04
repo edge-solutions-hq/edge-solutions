@@ -1,7 +1,5 @@
 # 3. Always prefix locale URLs and own hreflang in page metadata
 
-Status: accepted
-
 ## Context
 
 The site serves French, English and Dutch for a Belgian audience. next-intl can leave the default locale unprefixed and can emit its own `Link` alternate headers with bare language codes.
