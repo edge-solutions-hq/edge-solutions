@@ -1,7 +1,5 @@
 # 1. Lint with Oxlint plus ESLint on Next's Babel parser
 
-Status: accepted
-
 ## Context
 
 The site is on TypeScript 7, which has no JavaScript compiler API. `typescript-eslint` depends on that API, so it cannot parse our TypeScript.

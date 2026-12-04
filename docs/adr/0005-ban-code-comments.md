@@ -1,7 +1,5 @@
 # 5. Ban code comments
 
-Status: accepted
-
 ## Context
 
 Comments drift from the code, restate what the code already says, or excuse a shortcut that then spreads. Decisions worth keeping were scattered across comments where nobody would find them.
