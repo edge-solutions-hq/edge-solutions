@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import css from "@eslint/css";
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextPlugin from "@next/eslint-plugin-next";
 import importPlugin from "eslint-plugin-import";
@@ -8,15 +6,6 @@ import reactPlugin from "eslint-plugin-react";
 import reactHooksPlugin from "eslint-plugin-react-hooks";
 import globals from "globals";
 import nextParser from "next/dist/compiled/babel/eslint-parser.js";
-import edgeComments from "./eslint-rules/no-comments.mjs";
-
-const commentBaseline = JSON.parse(
-  readFileSync(new URL("./eslint-rules/comment-baseline.json", import.meta.url), "utf8")
-);
-const commentRules = {
-  "edge-comments/no-comments": ["error", { baseline: commentBaseline }],
-  "edge-comments/comment-baseline": ["error", { baseline: commentBaseline }],
-};
 
 const eslintConfig = defineConfig([
   {
@@ -27,7 +16,6 @@ const eslintConfig = defineConfig([
       "jsx-a11y": jsxA11yPlugin,
       react: reactPlugin,
       "react-hooks": reactHooksPlugin,
-      "edge-comments": edgeComments,
     },
     languageOptions: {
       parser: nextParser,
@@ -68,15 +56,7 @@ const eslintConfig = defineConfig([
       "react/no-unknown-property": "off",
       "react/prop-types": "off",
       "react/react-in-jsx-scope": "off",
-      ...commentRules,
     },
-  },
-  {
-    files: ["**/*.css"],
-    plugins: { css, "edge-comments": edgeComments },
-    language: "css/css",
-    languageOptions: { tolerant: true },
-    rules: commentRules,
   },
   globalIgnores([
     ".next/**",

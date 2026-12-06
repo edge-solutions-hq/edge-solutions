@@ -6,12 +6,12 @@ Comments drift from the code, restate what the code already says, or excuse a sh
 
 ## Decision
 
-Code comments are banned in JS and TS (including JSX and TSX) and in CSS under `web/`, and in the JavaScript tooling under `.claude/` and `.githooks/`. Express intent through names (variables, functions, small components) instead. Record a non-obvious decision as an ADR in `docs/adr/`, or in the owning doc listed in `WEBSITE.md`.
+Code comments are banned in every tracked file the check can read: JS and TS (including JSX and TSX), CSS, YAML, TOML, shell, SQL and Docker files. Express intent through names (variables, functions, small components) instead. Record a non-obvious decision as an ADR in `docs/adr/`, or in the owning doc listed in `WEBSITE.md`.
 
-The ESLint rule `edge-comments/no-comments` (`web/eslint-rules/no-comments.mjs`) enforces it. `web/eslint.config.mjs` applies it inside `web/`, and the root `eslint.config.mjs` applies it to the repo tooling outside `web/`; `pnpm run lint` in `web/` runs both. Machine-read comments stay allowed: lint, TypeScript, coverage and bundler directives, and shebangs. `isMachineDirective` in that file matches each by its real grammar, so prose that merely starts with a directive word is still banned.
+The `comments` check from [checks-not-prompts](https://github.com/Gil-1/checks-not-prompts), pinned in `web/package.json`, enforces it as part of `pnpm run lint`; its settings are in `checks-not-prompts.json`. Machine-read comments stay allowed: lint, TypeScript, coverage and bundler directives, shebangs, and the `# vX.Y.Z` tags after SHA-pinned actions, which Dependabot reads. Text after a directive is a comment too; `directiveProse` in `checks-not-prompts.json` caps it per file, and the cap must match, so it only goes down.
 
-The ban is a ratchet: `web/eslint-rules/comment-baseline.json` caps the comments a file may still hold. `edge-comments/comment-baseline` fails a file over its cap, and also one under it until the cap is lowered, so a removed comment cannot come back. Add an entry only when a comment truly cannot be removed yet, and file an issue for it.
+On pull requests, CI also runs the `ignore-markers` check from the same repo, which refuses a change that adds a lint, type or test ignore marker.
 
 ## Consequences
 
-Non-code files (`env.example`, `.gitignore`, YAML, TOML, shell, JSON, Markdown and MDX) are not linted. Keep them free of comments that restate their content. The `# vX.Y.Z` comments after SHA-pinned actions in workflows stay, because Dependabot reads them.
+JSON, Markdown and MDX are not checked. Keep them free of text that restates their content.
