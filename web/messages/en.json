@@ -145,6 +145,7 @@
       "emailPlaceholder": "you@example.com",
       "messagePlaceholder": "Context, goals, constraints, timeline...",
       "submit": "Send",
+      "sending": "Sending…",
       "success": "Message sent. I’ll get back to you shortly.",
       "validationError": "Some fields are invalid.",
       "rateLimitError": "Too many attempts. Please try again later.",

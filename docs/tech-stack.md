@@ -6,7 +6,7 @@ This file owns current implementation tooling for the Edge Solutions web app. It
 
 - Package manager: pnpm (`web/pnpm-lock.yaml`, pinned by `packageManager` in `web/package.json`)
 - Native dependency build-script approvals and dependency overrides: `web/pnpm-workspace.yaml`
-- Node.js: 24 (`.nvmrc`, `web/package.json`, and CI)
+- Node.js: 24 (`.nvmrc`, which CI reads, and `web/package.json`)
 - Framework: Next.js 16 App Router
 - React: 19
 - Language: TypeScript 7 native CLI

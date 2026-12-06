@@ -219,7 +219,7 @@ export function buildContactFormSubmitPayload({
   submitAttempt,
   pagePath,
 }: {
-  service?: string;
+  service?: ContactOfferValue;
   submitAttempt: number;
   pagePath?: string;
 }): AnalyticsEventPayload {
@@ -237,7 +237,7 @@ export function trackContactFormSubmit({
   service,
   submitAttempt,
 }: {
-  service?: string;
+  service?: ContactOfferValue;
   submitAttempt: number;
 }) {
   const payload = buildContactFormSubmitPayload({

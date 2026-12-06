@@ -145,6 +145,7 @@
       "emailPlaceholder": "jij@voorbeeld.com",
       "messagePlaceholder": "Context, doelen, randvoorwaarden, timing...",
       "submit": "Versturen",
+      "sending": "Verzenden…",
       "success": "Bericht verzonden. Ik kom snel bij je terug.",
       "validationError": "Sommige velden zijn ongeldig.",
       "rateLimitError": "Te veel pogingen. Probeer het later opnieuw.",

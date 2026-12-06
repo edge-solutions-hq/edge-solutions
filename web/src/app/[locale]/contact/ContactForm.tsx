@@ -1,6 +1,6 @@
 'use client';
 
-import {useActionState, useEffect, useId, useRef, type FormEvent} from 'react';
+import {useActionState, useEffect, useId, useRef, useState, type FormEvent} from 'react';
 import {useTranslations} from 'next-intl';
 import {
   trackContactFormOutcome,
@@ -59,6 +59,17 @@ function nativeValidationFieldErrors(form: HTMLFormElement): ContactFieldErrors 
   return fieldErrors;
 }
 
+type SubmittedContactValues = Partial<Record<keyof ContactFieldErrors, string>>;
+
+function submittedContactValues(formData: FormData): SubmittedContactValues {
+  const values: SubmittedContactValues = {};
+  for (const field of contactFormModel.fieldOrder) {
+    const value = formData.get(contactFormModel.fields[field].name);
+    if (typeof value === 'string') values[field] = value;
+  }
+  return values;
+}
+
 export function ContactForm({
   preselectedService,
 }: {
@@ -74,6 +85,8 @@ export function ContactForm({
   const feedback = resolveContactFeedback(state);
   const fieldErrors: ContactFieldErrors = feedback.kind === 'error' ? feedback.fieldErrors : {};
   const outcome = state.status === 'idle' ? undefined : state.outcome;
+  const [submittedValues, setSubmittedValues] = useState<SubmittedContactValues>({});
+  const keptValues = state.status === 'success' ? {} : submittedValues;
 
   useEffect(() => {
     const selectedService =
@@ -107,6 +120,7 @@ export function ContactForm({
 
     const formData = new FormData(event.currentTarget);
     const normalizedService = extractContactSubmitService(formData);
+    setSubmittedValues(submittedContactValues(formData));
 
     trackContactFormSubmit({
       service: normalizedService,
@@ -184,6 +198,7 @@ export function ContactForm({
             aria-invalid={Boolean(fieldErrors.name)}
             aria-describedby={fieldErrors.name ? fieldErrorId('name') : undefined}
             className={inputBase + ' h-11'}
+            defaultValue={keptValues.name}
             placeholder={t(fields.name.placeholderKey)}
           />
           <FieldError id={fieldErrorId('name')}>{fieldErrorMessage(fieldErrors.name)}</FieldError>
@@ -202,6 +217,7 @@ export function ContactForm({
             aria-invalid={Boolean(fieldErrors.email)}
             aria-describedby={fieldErrors.email ? fieldErrorId('email') : undefined}
             className={inputBase + ' h-11'}
+            defaultValue={keptValues.email}
             placeholder={t(fields.email.placeholderKey)}
           />
           <FieldError id={fieldErrorId('email')}>{fieldErrorMessage(fieldErrors.email)}</FieldError>
@@ -216,7 +232,7 @@ export function ContactForm({
           id={fieldControlId('service')}
           ref={serviceSelectRef}
           name={fields.service.name}
-          defaultValue={fields.service.defaultValue}
+          defaultValue={keptValues.service ?? fields.service.defaultValue}
           aria-invalid={Boolean(fieldErrors.service)}
           aria-describedby={fieldErrors.service ? fieldErrorId('service') : undefined}
           className={inputBase + ' h-11'}
@@ -244,6 +260,7 @@ export function ContactForm({
           aria-invalid={Boolean(fieldErrors.message)}
           aria-describedby={fieldErrors.message ? fieldErrorId('message') : undefined}
           className={inputBase + ' min-h-[8rem] resize-y'}
+          defaultValue={keptValues.message}
           placeholder={t(fields.message.placeholderKey)}
         />
         <FieldError id={fieldErrorId('message')}>{fieldErrorMessage(fieldErrors.message)}</FieldError>
@@ -254,7 +271,7 @@ export function ContactForm({
         size="lg"
         disabled={pending}
       >
-        {pending ? contactFormModel.pendingLabel : t(contactFormModel.submitMessageKey)}
+        {t(pending ? contactFormModel.pendingMessageKey : contactFormModel.submitMessageKey)}
       </Button>
 
       {feedback.kind === 'success' ? (

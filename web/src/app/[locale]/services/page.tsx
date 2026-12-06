@@ -24,12 +24,7 @@ function servicesDecisionItemClass(item: ServicesDecisionItem) {
   ].join(' ');
 }
 
-function servicesOfferCardClass(service: ServicesHubOfferCard) {
-  return [
-    surfaceClass('interactive-card', 'group relative flex flex-col overflow-hidden p-6 sm:p-7'),
-    service.visualRole === 'primary-offer' ? 'order-first' : undefined,
-  ].join(' ');
-}
+const servicesOfferCardClass = surfaceClass('interactive-card', 'group relative flex flex-col overflow-hidden p-6 sm:p-7');
 
 function servicesOfferAccentClass(service: ServicesHubOfferCard) {
   return service.visualRole === 'primary-offer'
@@ -107,7 +102,7 @@ export default async function ServicesIndexPage({params}: Props) {
             trackingLabel={service.label}
             offerTrackSlug={service.slug}
             trackingPlacement="services_index_grid"
-            className={servicesOfferCardClass(service)}
+            className={servicesOfferCardClass}
           >
             <span
               className={`pointer-events-none absolute inset-x-0 top-0 h-0.5 ${servicesOfferAccentClass(service).bar}`}

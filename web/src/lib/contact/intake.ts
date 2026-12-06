@@ -144,13 +144,13 @@ export const contactFormModel = {
   },
   offerOptions: contactOfferOptions,
   submitMessageKey: 'contact.form.submit',
-  pendingLabel: '...',
+  pendingMessageKey: 'contact.form.sending',
 } as const satisfies {
   fieldOrder: readonly (keyof ContactFields)[];
   fields: Record<string, ContactFormFieldModel>;
   offerOptions: typeof contactOfferOptions;
   submitMessageKey: string;
-  pendingLabel: string;
+  pendingMessageKey: string;
 };
 
 const schema = z.object({

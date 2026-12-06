@@ -55,6 +55,7 @@ export function MobileMenu({
       {open ? (
         <button
           type="button"
+          tabIndex={-1}
           aria-label={labels.close}
           className="fixed inset-0 z-40 bg-black/60"
           onClick={() => setOpen(false)}

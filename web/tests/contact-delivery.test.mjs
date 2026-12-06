@@ -32,6 +32,8 @@ async function fakeDeliveryAdapter(payload, config) {
 }
 
 const {sendContactEmail} = await import('../src/app/[locale]/contact/actions.ts');
+const {submitContactAttempt} = await import('../src/lib/contact/delivery.ts');
+const {resolveContactAdapters} = await import('../src/lib/contact/request-adapters.ts');
 const {
   normalizeContactRateLimitResult,
 } = await import('../src/lib/contact/abuse.ts');
@@ -92,14 +94,10 @@ function contactForm(overrides = {}) {
 }
 
 async function submit(formData, overrides = {}) {
-  return sendContactEmail(
-    {status: 'idle'},
-    formData,
-    {
-      abuse: overrides.abuse ?? fakeAbuseAdapter,
-      deliver: overrides.deliver ?? fakeDeliveryAdapter,
-    }
-  );
+  return submitContactAttempt(formData, {
+    abuse: overrides.abuse ?? fakeAbuseAdapter,
+    deliver: overrides.deliver ?? fakeDeliveryAdapter,
+  });
 }
 
 describe('contact abuse policy', () => {
@@ -120,6 +118,60 @@ describe('contact abuse policy', () => {
       normalizeContactRateLimitResult({rateLimited: true, error: 'blocked'}),
       'unavailable'
     );
+  });
+});
+
+describe('contact request adapters', () => {
+  function recordingProviders(rateLimitResult = {rateLimited: false}) {
+    const calls = {rateLimits: [], deliveries: 0};
+    return {
+      calls,
+      providers: {
+        async checkRateLimit(rateLimitId, options) {
+          calls.rateLimits.push({rateLimitId, headers: options.headers});
+          return rateLimitResult;
+        },
+        async deliver() {
+          calls.deliveries += 1;
+          return {ok: true};
+        },
+      },
+    };
+  }
+
+  it('rate-limits production requests with the contact rule and the request headers', async () => {
+    const requestHeaders = new Headers({'x-forwarded-for': '203.0.113.7'});
+    const {calls, providers} = recordingProviders({rateLimited: true});
+
+    const adapters = resolveContactAdapters(requestHeaders, {}, providers);
+
+    assert.equal(await adapters.abuse(), 'limited');
+    assert.deepEqual(calls.rateLimits, [{rateLimitId: 'contact-submit', headers: requestHeaders}]);
+    assert.equal(adapters.deliver, providers.deliver);
+  });
+
+  it('skips the providers for a verified browser harness request', async () => {
+    const env = {PLAYWRIGHT_TEST: '1', PLAYWRIGHT_TEST_TOKEN: 'random-per-run-token'};
+    const requestHeaders = new Headers({'x-edge-browser-harness': 'random-per-run-token'});
+    const {calls, providers} = recordingProviders();
+
+    const adapters = resolveContactAdapters(requestHeaders, env, providers);
+
+    assert.equal(await adapters.abuse(), 'allowed');
+    assert.deepEqual(await adapters.deliver(), {ok: true});
+    assert.deepEqual(calls, {rateLimits: [], deliveries: 0});
+  });
+
+  it('fails closed without the providers for an unverified harness request or missing headers', async () => {
+    const env = {PLAYWRIGHT_TEST: '1', PLAYWRIGHT_TEST_TOKEN: 'random-per-run-token'};
+    const {calls, providers} = recordingProviders();
+
+    for (const requestHeaders of [new Headers({'x-edge-browser-harness': 'wrong-token'}), undefined]) {
+      const adapters = resolveContactAdapters(requestHeaders, env, providers);
+      assert.equal(await adapters.abuse(), 'unavailable');
+      assert.deepEqual(await adapters.deliver(), {ok: false});
+    }
+    assert.deepEqual(calls, {rateLimits: [], deliveries: 0});
   });
 });
 

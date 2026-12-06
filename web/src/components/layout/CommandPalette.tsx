@@ -50,7 +50,7 @@ export function CommandPalette({
   const navItems = getHeaderNavigationRenderItems(
     pathname,
     [...items, ...extraItems],
-    'header_nav'
+    'command_palette_nav'
   );
   const needle = normalize(query.trim());
   const results = needle

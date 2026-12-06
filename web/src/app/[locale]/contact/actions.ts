@@ -8,15 +8,7 @@ import {
   type ContactActionState,
   type ContactDeliveryAdapter,
 } from '@/lib/contact/delivery';
-import {
-  CONTACT_RATE_LIMIT_ID,
-  normalizeContactRateLimitResult,
-  type ContactAbuseAdapter,
-} from '@/lib/contact/abuse';
-import {
-  BROWSER_HARNESS_HEADER,
-  resolveBrowserHarnessMode,
-} from '@/lib/contact/browser-harness';
+import {resolveContactAdapters} from '@/lib/contact/request-adapters';
 
 export type {ContactActionState} from '@/lib/contact/delivery';
 
@@ -26,51 +18,21 @@ const deliverWithResend: ContactDeliveryAdapter = async (payload, config) => {
   return error ? {ok: false} : {ok: true};
 };
 
-const deliverWithoutIo: ContactDeliveryAdapter = async () => ({ok: true});
-const rejectUnverifiedBrowserHarness: ContactDeliveryAdapter = async () => ({ok: false});
-const allowWithoutIo: ContactAbuseAdapter = async () => 'allowed';
-const rejectAbuseWithoutIo: ContactAbuseAdapter = async () => 'unavailable';
-
-type ContactAdapters = {
-  abuse: ContactAbuseAdapter;
-  deliver: ContactDeliveryAdapter;
-};
-
-async function defaultContactAdapters(): Promise<ContactAdapters> {
-  let requestHeaders: Awaited<ReturnType<typeof headers>>;
+async function readRequestHeaders() {
   try {
-    requestHeaders = await headers();
+    return await headers();
   } catch {
-    return {
-      abuse: rejectAbuseWithoutIo,
-      deliver: rejectUnverifiedBrowserHarness,
-    };
+    return undefined;
   }
-
-  const mode = resolveBrowserHarnessMode({
-    enabled: process.env.PLAYWRIGHT_TEST,
-    expectedToken: process.env.PLAYWRIGHT_TEST_TOKEN,
-    requestToken: requestHeaders.get(BROWSER_HARNESS_HEADER),
-  });
-
-  if (mode === 'production') {
-    return {
-      abuse: async () => normalizeContactRateLimitResult(
-        await checkRateLimit(CONTACT_RATE_LIMIT_ID, {headers: requestHeaders})
-      ),
-      deliver: deliverWithResend,
-    };
-  }
-
-  return mode === 'verified'
-    ? {abuse: allowWithoutIo, deliver: deliverWithoutIo}
-    : {abuse: rejectAbuseWithoutIo, deliver: rejectUnverifiedBrowserHarness};
 }
 
 export async function sendContactEmail(
   _prevState: ContactActionState,
-  formData: FormData,
-  adapters?: ContactAdapters
+  formData: FormData
 ): Promise<ContactActionState> {
-  return submitContactAttempt(formData, adapters ?? await defaultContactAdapters());
+  const adapters = resolveContactAdapters(await readRequestHeaders(), process.env, {
+    checkRateLimit,
+    deliver: deliverWithResend,
+  });
+  return submitContactAttempt(formData, adapters);
 }

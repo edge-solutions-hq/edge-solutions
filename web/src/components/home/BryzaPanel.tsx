@@ -64,7 +64,6 @@ export function BryzaPanel({
           outerClassName=""
           chromeClassName="pb-3"
           imageFrameClassName={surfaceClass('media', 'overflow-hidden')}
-          imagePriority
         />
         <figcaption className="mt-3 font-mono text-xs text-subtle-foreground">
           <span aria-hidden="true">{'// '}</span>

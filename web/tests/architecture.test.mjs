@@ -183,11 +183,4 @@ describe('analytics and contact contracts', () => {
       assert.match(doc, new RegExp(`\\b${threshold}\\b`), `taxonomy docs missing scroll depth ${threshold}`);
     }
   });
-
-  it('rate-limits contact submissions with the request headers', () => {
-    assert.match(
-      read('src/app/[locale]/contact/actions.ts'),
-      /checkRateLimit\(CONTACT_RATE_LIMIT_ID, \{headers: requestHeaders\}\)/
-    );
-  });
 });

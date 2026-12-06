@@ -145,6 +145,7 @@
       "emailPlaceholder": "vous@exemple.com",
       "messagePlaceholder": "Contexte, objectifs, contraintes, délais...",
       "submit": "Envoyer",
+      "sending": "Envoi…",
       "success": "Message envoyé. Je reviens vers vous rapidement.",
       "validationError": "Certains champs sont invalides.",
       "rateLimitError": "Trop de tentatives. Réessayez plus tard.",

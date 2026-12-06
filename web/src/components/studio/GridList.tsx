@@ -26,33 +26,22 @@ export function GridList({
 export function GridListItem({
   title,
   children,
-  className,
-  invert = false
+  className
 }: {
   title: string;
   children: ReactNode;
   className?: string;
-  invert?: boolean;
 }) {
   return (
     <li
       className={cn(
-        'text-sm leading-relaxed',
-        invert ? 'text-white/70' : 'text-muted-foreground',
+        'text-sm leading-relaxed text-muted-foreground',
         className
       )}
     >
-      <div
-        className={cn(
-          'h-full rounded-md border p-5',
-          invert ? 'border-white/20' : 'border-border bg-surface'
-        )}
-      >
+      <div className="h-full rounded-md border border-border bg-surface p-5">
         <strong
-          className={cn(
-            'mb-2 flex items-baseline gap-2 font-mono text-[0.8125rem] font-bold',
-            invert ? 'text-white' : 'text-heading'
-          )}
+          className="mb-2 flex items-baseline gap-2 font-mono text-[0.8125rem] font-bold text-heading"
         >
           <span className="text-primary" aria-hidden="true">
             &gt;

@@ -34,6 +34,10 @@ test('homepage service journey preselects contact and submits through the server
   await dialog.getByRole('button', {name: 'Envoyer'}).click();
 
   await expect(dialog.getByRole('alert')).toHaveText('Certains champs sont invalides.');
+  await expect(name).toHaveValue('A');
+  await expect(dialog.getByRole('textbox', {name: 'Email'})).toHaveValue('invalid');
+  await expect(dialog.getByRole('textbox', {name: 'Message'})).toHaveValue('court');
+  await expect(dialog.getByRole('combobox', {name: 'Type de projet'})).toHaveValue('ai');
   await expect(name).toHaveAttribute('aria-invalid', 'true');
   await expect(name).toHaveAccessibleName('Nom');
   const errorId = await name.getAttribute('aria-describedby');

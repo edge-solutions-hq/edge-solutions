@@ -9,7 +9,6 @@ export function SectionIntro({
   eyebrow,
   children,
   smaller = false,
-  invert = false,
   className,
   titleId,
   command
@@ -18,7 +17,6 @@ export function SectionIntro({
   eyebrow?: string;
   children?: ReactNode;
   smaller?: boolean;
-  invert?: boolean;
   className?: string;
   titleId?: string;
   command?: string;
@@ -32,10 +30,7 @@ export function SectionIntro({
 
         {eyebrow ? (
           <p
-            className={cn(
-              'font-mono text-xs',
-              invert ? 'text-white/80' : 'text-syn-green'
-            )}
+            className="font-mono text-xs text-syn-green"
           >
             <span aria-hidden="true">{'// '}</span>
             {eyebrow}
@@ -47,7 +42,7 @@ export function SectionIntro({
           className={cn(
             'mt-2 text-balance font-display leading-[1.15] font-bold tracking-tight',
             smaller ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl',
-            invert ? 'text-white' : 'text-heading'
+            'text-heading'
           )}
         >
           {title}
@@ -55,10 +50,7 @@ export function SectionIntro({
 
         {content ? (
           <div
-            className={cn(
-              'mt-4 space-y-3 text-base leading-relaxed sm:text-lg',
-              invert ? 'text-white/70' : 'text-muted-foreground'
-            )}
+            className="mt-4 space-y-3 text-base leading-relaxed text-muted-foreground sm:text-lg"
           >
             {content}
           </div>
