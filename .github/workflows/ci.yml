@@ -8,7 +8,7 @@ on:
       - ".github/**"
       - ".claude/**"
       - ".githooks/**"
-      - "eslint.config.mjs"
+      - "checks-not-prompts.json"
   push:
     branches:
       - main
@@ -18,7 +18,7 @@ on:
       - ".github/**"
       - ".claude/**"
       - ".githooks/**"
-      - "eslint.config.mjs"
+      - "checks-not-prompts.json"
 
 permissions:
   contents: read
@@ -46,6 +46,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -57,6 +58,10 @@ jobs:
 
       - name: Install Chromium
         run: corepack pnpm exec playwright install --with-deps --only-shell chromium
+
+      - name: Refuse new ignore markers
+        if: github.event_name == 'pull_request'
+        run: corepack pnpm exec checks-not-prompts ignore-markers "${{ github.event.pull_request.base.sha }}"
 
       - name: Run full gate
         run: corepack pnpm run check
