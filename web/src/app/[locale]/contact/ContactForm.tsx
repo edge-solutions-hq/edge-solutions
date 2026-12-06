@@ -101,6 +101,12 @@ export function ContactForm({
   }, [fields.service.name, preselectedService]);
 
   useEffect(() => {
+    if (state.status === 'error' && submittedValues.service && serviceSelectRef.current) {
+      serviceSelectRef.current.value = submittedValues.service;
+    }
+  }, [state, submittedValues.service]);
+
+  useEffect(() => {
     const completion = resolveContactAttemptCompletion({
       state: attemptTrackerRef.current,
       pending,
@@ -232,7 +238,7 @@ export function ContactForm({
           id={fieldControlId('service')}
           ref={serviceSelectRef}
           name={fields.service.name}
-          defaultValue={keptValues.service ?? fields.service.defaultValue}
+          defaultValue={fields.service.defaultValue}
           aria-invalid={Boolean(fieldErrors.service)}
           aria-describedby={fieldErrors.service ? fieldErrorId('service') : undefined}
           className={inputBase + ' h-11'}
