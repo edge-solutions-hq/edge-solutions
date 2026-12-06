@@ -36,6 +36,18 @@ describe('contact intake behavior', () => {
     assert.deepEqual(parsed.outcome, {kind: 'spam', service: 'ai'});
   });
 
+  it('drops an unknown posted service from spam outcomes', () => {
+    const parsed = contactIntake.parseContactFields({
+      name: '',
+      email: '',
+      service: 'visitor@example.com',
+      message: '',
+      company: 'bot-company',
+    });
+
+    assert.deepEqual(parsed.outcome, {kind: 'spam', service: undefined});
+  });
+
   it('returns localized field error keys for invalid input', () => {
     const parsed = contactIntake.parseContactFields({
       name: 'G',
@@ -47,6 +59,7 @@ describe('contact intake behavior', () => {
 
     assert.equal(parsed.ok, false);
     assert.equal(parsed.outcome.kind, 'validation_error');
+    assert.equal(parsed.outcome.service, undefined);
     assert.deepEqual(parsed.outcome.fieldErrors, {
       name: 'contact.form.fieldErrors.name',
       email: 'contact.form.fieldErrors.email',
