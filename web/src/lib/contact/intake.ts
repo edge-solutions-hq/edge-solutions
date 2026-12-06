@@ -43,11 +43,11 @@ export type ContactFieldErrors = Partial<Record<keyof ContactFields, ContactFiel
 
 export type ContactAttemptOutcome =
   | {kind: 'success'; service: ContactOfferValue}
-  | {kind: 'validation_error'; service?: string; fieldErrors: ContactFieldErrors}
+  | {kind: 'validation_error'; service?: ContactOfferValue; fieldErrors: ContactFieldErrors}
   | {kind: 'limited'; service: ContactOfferValue}
   | {kind: 'abuse_control_error'; service: ContactOfferValue}
   | {kind: 'delivery_error'; service: ContactOfferValue}
-  | {kind: 'spam'; service?: string};
+  | {kind: 'spam'; service?: ContactOfferValue};
 
 export type ContactFormFieldName = keyof ContactFields | 'company';
 
@@ -175,9 +175,12 @@ export function readContactFormData(formData: FormData) {
   };
 }
 
-export function extractContactSubmitService(formData: FormData) {
-  const service = formData.get(contactFormModel.fields.service.name);
+function knownContactService(service: unknown): ContactOfferValue | undefined {
   return typeof service === 'string' && isContactOfferValue(service) ? service : undefined;
+}
+
+export function extractContactSubmitService(formData: FormData) {
+  return knownContactService(formData.get(contactFormModel.fields.service.name));
 }
 
 export function resolveContactFeedback(state: ContactActionState): ContactFeedbackModel {
@@ -200,7 +203,7 @@ export function parseContactFields(raw: ReturnType<typeof readContactFormData>):
   | {ok: true; fields: ContactFields}
   | {ok: false; outcome: ContactParseFailure} {
   if (raw.company) {
-    return {ok: false, outcome: {kind: 'spam', service: raw.service || undefined}};
+    return {ok: false, outcome: {kind: 'spam', service: knownContactService(raw.service)}};
   }
 
   const parsed = schema.safeParse({
@@ -213,7 +216,7 @@ export function parseContactFields(raw: ReturnType<typeof readContactFormData>):
       ok: false,
       outcome: {
         kind: 'validation_error',
-        service: raw.service || undefined,
+        service: knownContactService(raw.service),
         fieldErrors: {
           name: fieldErrors.name?.[0] ? 'contact.form.fieldErrors.name' : undefined,
           email: fieldErrors.email?.[0] ? 'contact.form.fieldErrors.email' : undefined,

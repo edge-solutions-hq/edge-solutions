@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
-import {routing} from '../../i18n/routing';
-import {getOfferTrack, OFFER_TRACKS, type OfferTrackSlug} from '../offer/offer-tracks';
+import {LOCALES, routing} from '../../i18n/routing';
+import {getOfferTrack, getOfferTrackPath, OFFER_TRACKS, type OfferTrackSlug} from '../offer/offer-tracks';
 import {site} from './site';
 
 export const HREFLANG_BY_LOCALE: Record<string, string> = {
@@ -157,7 +157,7 @@ export const organizationSchema = {
       name: 'Wallonia',
     },
   ],
-  availableLanguage: ['fr', 'en', 'nl'],
+  availableLanguage: [...LOCALES],
   serviceType: OFFER_TRACKS.map((track) => track.schemaServiceType),
 };
 
@@ -272,9 +272,9 @@ export const SERVICE_SCHEMA_DETAILS: Record<OfferTrackSlug, LocalizedServiceSche
         'Verdict de production garder, couper ou polir',
       ],
       offer: {
-        name: 'Application 3D / XR temps reel',
+        name: 'Application 3D / XR temps réel',
         description:
-          'Creation d\'une base interactive pour valider l\'experience, le risque technique et les prochaines decisions de production.',
+          'Création d\'une base interactive pour valider l\'expérience, le risque technique et les prochaines décisions de production.',
       },
     },
     en: {
@@ -323,7 +323,7 @@ export function serviceSchema(
   const offerTrack = getOfferTrack(slug);
   if (!offerTrack) throw new Error(`Unknown service schema offer track: ${slug}`);
 
-  const url = absoluteUrl(localizedPath(locale, `/services/${slug}`));
+  const url = absoluteUrl(localizedPath(locale, offerTrack.path));
   const details = getServiceSchemaDetails(locale, offerTrack.slug);
 
   return {
@@ -383,8 +383,8 @@ type FaqItem = {
   answer: string;
 };
 
-export function faqPageSchema(locale: string, slug: string, faqItems: readonly FaqItem[]) {
-  const url = absoluteUrl(localizedPath(locale, `/services/${slug}`));
+export function faqPageSchema(locale: string, slug: OfferTrackSlug, faqItems: readonly FaqItem[]) {
+  const url = absoluteUrl(localizedPath(locale, getOfferTrackPath(slug)));
 
   return {
     '@context': 'https://schema.org',
@@ -404,7 +404,7 @@ export function faqPageSchema(locale: string, slug: string, faqItems: readonly F
 }
 
 type ServiceListItem = {
-  slug: string;
+  slug: OfferTrackSlug;
   name: string;
   description: string;
 };
@@ -419,7 +419,7 @@ export function servicesItemListSchema(locale: string, services: ServiceListItem
     name: 'Edge Solutions services',
     inLanguage: locale,
     itemListElement: services.map((service, index) => {
-      const serviceUrl = absoluteUrl(localizedPath(locale, `/services/${service.slug}`));
+      const serviceUrl = absoluteUrl(localizedPath(locale, getOfferTrackPath(service.slug)));
 
       return {
         '@type': 'ListItem',

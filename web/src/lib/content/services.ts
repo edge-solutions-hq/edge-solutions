@@ -1,4 +1,4 @@
-import {resolveLocale, type Locale} from '../../i18n/routing';
+import {DEFAULT_LOCALE, resolveLocale, type Locale} from '../../i18n/routing';
 import {
   isOfferTrackSlug,
   type OfferTrackSlug,
@@ -36,9 +36,9 @@ type ServiceContentLocaleResolution =
     }
   | {
       status: 'fallback';
-      contentLocale: 'fr';
+      contentLocale: Locale;
       didFallback: true;
-      renderPolicy: {kind: 'fallback'; requestedLocale: Locale; contentLocale: 'fr'};
+      renderPolicy: {kind: 'fallback'; requestedLocale: Locale; contentLocale: Locale};
     };
 
 export type ServiceContentAvailabilityHit = ServiceContentAvailabilityBase & ServiceContentLocaleResolution & {
@@ -111,14 +111,14 @@ export async function getServiceContentAvailability(
   const typedSlug = slug;
   const activeLoaders = options.loaders ?? serviceContentLoaders;
   const preferred = activeLoaders[safeLocale][typedSlug];
-  const fallback = activeLoaders.fr[typedSlug];
+  const fallback = activeLoaders[DEFAULT_LOCALE][typedSlug];
 
   if (!fallback) {
     return {
       status: 'missing_fallback',
       slug: typedSlug,
       requestedLocale: safeLocale,
-      fallbackLocale: 'fr',
+      fallbackLocale: DEFAULT_LOCALE,
     };
   }
 
@@ -129,7 +129,7 @@ export async function getServiceContentAvailability(
       status: 'missing_fallback',
       slug: typedSlug,
       requestedLocale: safeLocale,
-      fallbackLocale: 'fr',
+      fallbackLocale: DEFAULT_LOCALE,
     };
   }
 
@@ -163,22 +163,13 @@ export async function getServiceContentAvailability(
     };
   }
 
-  if (safeLocale === 'fr') {
-    return {
-      status: 'missing_fallback',
-      slug: typedSlug,
-      requestedLocale: safeLocale,
-      fallbackLocale: 'fr',
-    };
-  }
-
   const loadedFallback = await loadServiceModule(fallback);
   if ('error' in loadedFallback) {
     return {
       status: 'loader_failure',
       slug: typedSlug,
       requestedLocale: safeLocale,
-      attemptedLocale: 'fr',
+      attemptedLocale: DEFAULT_LOCALE,
       error: loadedFallback.error,
     };
   }
@@ -187,12 +178,12 @@ export async function getServiceContentAvailability(
     status: 'fallback',
     slug: typedSlug,
     requestedLocale: safeLocale,
-    contentLocale: 'fr',
+    contentLocale: DEFAULT_LOCALE,
     didFallback: true,
     renderPolicy: {
       kind: 'fallback',
       requestedLocale: safeLocale,
-      contentLocale: 'fr',
+      contentLocale: DEFAULT_LOCALE,
     },
     evidence,
     evidenceContract,

@@ -1,16 +1,17 @@
 import type {Metadata} from 'next';
-import {OFFER_TRACKS, type OfferTrackSlug} from '../offer/offer-tracks';
+import {getOfferTrackPath, OFFER_TRACKS, type OfferTrackSlug} from '../offer/offer-tracks';
 import {
+  absoluteUrl,
   breadcrumbSchema,
   buildAbsoluteLocaleAlternates,
   buildLocalizedPageMetadata,
   faqPageSchema,
+  localizedPath,
   serviceSchema,
   servicesItemListSchema,
   webPageSchema,
   websiteSchema,
 } from './seo';
-import {site} from './site';
 
 type LocalizedCopy = Record<string, string>;
 type Translate = (key: string) => string;
@@ -237,7 +238,7 @@ export function getOfferTrackPageProfile({
   breadcrumbs?: BreadcrumbItem[];
   faqItems?: readonly FaqItem[];
 }): PageProfile {
-  const pathSuffix = `/services/${slug}`;
+  const pathSuffix = getOfferTrackPath(slug);
   const lastModified = OFFER_TRACKS.find((track) => track.slug === slug)?.lastModified;
   const derivedBreadcrumbs = breadcrumbs ?? (translate ? [
     {name: translate('nav.home'), path: ''},
@@ -269,34 +270,26 @@ export function getOfferTrackPageProfile({
 }
 
 export function getLocalizedSitemapEntries(locales: readonly string[]) {
-  const base = site.url.replace(/\/$/, '');
-  const entries: Array<{path: string; lastModified: Date; priority: number}> = [];
+  const pages = [
+    ...STATIC_PAGE_DEFINITIONS.map((page) => ({
+      pathSuffix: page.pathSuffix,
+      lastModified: page.lastModified,
+      priority: page.sitemapPriority,
+    })),
+    ...OFFER_TRACKS.map((track) => ({
+      pathSuffix: track.path,
+      lastModified: track.lastModified,
+      priority: track.sitemapPriority,
+    })),
+  ];
 
-  for (const locale of locales) {
-    for (const page of STATIC_PAGE_DEFINITIONS) {
-      entries.push({
-        path: `/${locale}${page.pathSuffix}`,
-        lastModified: page.lastModified,
-        priority: page.sitemapPriority,
-      });
-    }
-
-    for (const track of OFFER_TRACKS) {
-      entries.push({
-        path: `/${locale}${track.path}`,
-        lastModified: track.lastModified,
-        priority: track.sitemapPriority,
-      });
-    }
-  }
-
-  return entries.map((entry) => ({
-    url: `${base}${entry.path}`,
-    lastModified: entry.lastModified,
+  return locales.flatMap((locale) => pages.map((page) => ({
+    url: absoluteUrl(localizedPath(locale, page.pathSuffix)),
+    lastModified: page.lastModified,
     changeFrequency: 'monthly' as const,
-    priority: entry.priority,
+    priority: page.priority,
     alternates: {
-      languages: buildAbsoluteLocaleAlternates(entry.path.replace(/^\/(?:fr|en|nl)/, '')),
+      languages: buildAbsoluteLocaleAlternates(page.pathSuffix),
     },
-  }));
+  })));
 }

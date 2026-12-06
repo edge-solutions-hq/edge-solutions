@@ -1,5 +1,5 @@
 import type {OfferTrackSlug} from '@/lib/offer/offer-tracks';
-import type {Locale} from '@/i18n/routing';
+import {LOCALES, type Locale} from '@/i18n/routing';
 import {
   getAssetAuthorityRecord,
   type AssetAuthorityRecord,
@@ -187,7 +187,7 @@ function validateEvidenceProfile(profile: OfferTrackEvidenceProfile): readonly s
   }
 
   for (const signal of profile.requiredSignals) {
-    for (const locale of ['fr', 'en', 'nl'] as const) {
+    for (const locale of LOCALES) {
       if (!signal.terms[locale]?.length) {
         errors.push(`${profile.slug} missing ${locale} terms for ${signal.concept}`);
       }

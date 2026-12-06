@@ -286,7 +286,7 @@ export function buildContactFormOutcomePayload({
     eventName: analyticsEvents.contactFormError,
     params: {
       page_path: pagePath,
-      service: service as ContactOfferValue | string | undefined,
+      service,
       submit_attempt: submitAttempt,
       error_type: errorType,
       error_field_count: fieldErrorCount,
