@@ -4,7 +4,7 @@ How the engineering skills should consume this repo's domain documentation when 
 
 ## Layout
 
-This repo uses the single-context layout: one `GLOSSARY.md` and `docs/adr/` at the repo root. There is no `GLOSSARY-MAP.md`; `web/` is the only app.
+This repo uses the single-context layout: one `GLOSSARY.md` and `docs/adr/` at the repo root. The site is one [bounded context](https://martinfowler.com/bliki/BoundedContext.html), so there is no `GLOSSARY-MAP.md`.
 
 ```
 /
