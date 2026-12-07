@@ -44,7 +44,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "checks-not-prompts": "github:Gil-1/checks-not-prompts#f3c6a653de7a0b18f064dd9db1368e309b787ce5",
+    "checks-not-prompts": "github:Gil-1/checks-not-prompts#bf59c0fccba694f96e50db515624594abe517012",
     "@next/eslint-plugin-next": "16.4.6",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/postcss": "^4.3.5",

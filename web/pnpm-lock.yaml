@@ -90,8 +90,8 @@ importers:
         specifier: npm:typescript@^7.0.2
         version: typescript@7.0.2
       checks-not-prompts:
-        specifier: github:Gil-1/checks-not-prompts#f3c6a653de7a0b18f064dd9db1368e309b787ce5
-        version: https://codeload.github.com/Gil-1/checks-not-prompts/tar.gz/f3c6a653de7a0b18f064dd9db1368e309b787ce5
+        specifier: github:Gil-1/checks-not-prompts#bf59c0fccba694f96e50db515624594abe517012
+        version: https://codeload.github.com/Gil-1/checks-not-prompts/tar.gz/bf59c0fccba694f96e50db515624594abe517012
       eslint:
         specifier: ^9
         version: 9.39.4(jiti@2.7.0)
@@ -1352,8 +1352,8 @@ packages:
   character-reference-invalid@2.0.1:
     resolution: {integrity: sha512-iBZ4F4wRbyORVsu0jPV7gXkOsGYjGHPmAyv+HiHG8gi5PtC9KI2j1+v8/tlibRvjoWX027ypmG/n0HtO5t7unw==}
 
-  checks-not-prompts@https://codeload.github.com/Gil-1/checks-not-prompts/tar.gz/f3c6a653de7a0b18f064dd9db1368e309b787ce5:
-    resolution: {gitHosted: true, tarball: https://codeload.github.com/Gil-1/checks-not-prompts/tar.gz/f3c6a653de7a0b18f064dd9db1368e309b787ce5}
+  checks-not-prompts@https://codeload.github.com/Gil-1/checks-not-prompts/tar.gz/bf59c0fccba694f96e50db515624594abe517012:
+    resolution: {gitHosted: true, tarball: https://codeload.github.com/Gil-1/checks-not-prompts/tar.gz/bf59c0fccba694f96e50db515624594abe517012}
     version: 0.2.0
     engines: {node: '>=22'}
     hasBin: true
@@ -3882,7 +3882,7 @@ snapshots:
 
   character-reference-invalid@2.0.1: {}
 
-  checks-not-prompts@https://codeload.github.com/Gil-1/checks-not-prompts/tar.gz/f3c6a653de7a0b18f064dd9db1368e309b787ce5:
+  checks-not-prompts@https://codeload.github.com/Gil-1/checks-not-prompts/tar.gz/bf59c0fccba694f96e50db515624594abe517012:
     dependencies:
       '@typescript/typescript6': 6.0.2
       jscpd: 5.4.3
