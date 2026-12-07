@@ -1,4 +1,27 @@
 {
   "skip": [],
-  "directiveProse": {}
+  "directiveProse": {},
+  "copies": {
+    "web": {
+      "paths": [
+        "web/src",
+        "web/scripts"
+      ],
+      "options": [
+        "--ignore-identifiers",
+        "--ignore",
+        "**/*.json,**/*.md,**/*.mdx"
+      ]
+    },
+    "web-tests": {
+      "paths": [
+        "web/tests",
+        "web/e2e"
+      ],
+      "options": [
+        "--ignore",
+        "**/*.json,**/*.md"
+      ]
+    }
+  }
 }
