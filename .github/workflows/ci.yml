@@ -63,6 +63,10 @@ jobs:
         if: github.event_name == 'pull_request'
         run: corepack pnpm exec checks-not-prompts ignore-markers "${{ github.event.pull_request.base.sha }}"
 
+      - name: Refuse new copies
+        if: github.event_name == 'pull_request'
+        run: corepack pnpm exec checks-not-prompts copies "--base=${{ github.event.pull_request.base.sha }}"
+
       - name: Run full gate
         run: corepack pnpm run check
 
