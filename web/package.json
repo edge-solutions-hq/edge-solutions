@@ -44,7 +44,6 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "checks-not-prompts": "github:Gil-1/checks-not-prompts#bf59c0fccba694f96e50db515624594abe517012",
     "@next/eslint-plugin-next": "16.4.6",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/postcss": "^4.3.5",
@@ -53,6 +52,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@typescript/native-preview": "npm:typescript@^7.0.2",
+    "checks-not-prompts": "github:Gil-1/checks-not-prompts#V0.1.0",
     "eslint": "^9",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
