@@ -67,6 +67,9 @@ jobs:
         if: github.event_name == 'pull_request'
         run: corepack pnpm exec checks-not-prompts copies "--base=${{ github.event.pull_request.base.sha }}"
 
+      - name: ADR names follow their titles
+        run: corepack pnpm exec checks-not-prompts adr-names
+
       - name: Run full gate
         run: corepack pnpm run check
 

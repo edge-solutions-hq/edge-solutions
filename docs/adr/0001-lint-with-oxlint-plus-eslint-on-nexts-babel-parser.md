@@ -1,4 +1,4 @@
-# 1. Lint with Oxlint plus ESLint on Next's Babel parser
+# Lint with Oxlint plus ESLint on Next's Babel parser
 
 ## Context
 

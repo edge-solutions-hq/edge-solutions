@@ -1,4 +1,4 @@
-# 2. Pass MDX plugins to Next as strings
+# Pass MDX plugins to Next as strings
 
 ## Context
 

@@ -52,7 +52,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@typescript/native-preview": "npm:typescript@^7.0.2",
-    "checks-not-prompts": "github:Gil-1/checks-not-prompts#V0.1.0",
+    "checks-not-prompts": "github:Gil-1/checks-not-prompts#fce2100b841b8135a00b1ef1e958b3b8058d1e1f",
     "eslint": "^9",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",

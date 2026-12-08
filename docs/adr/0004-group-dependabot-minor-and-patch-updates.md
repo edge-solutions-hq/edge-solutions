@@ -1,4 +1,4 @@
-# 4. Group Dependabot minor and patch updates
+# Group Dependabot minor and patch updates
 
 ## Context
 
