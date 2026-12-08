@@ -4,9 +4,8 @@ import * as React from 'react';
 import {createPortal} from 'react-dom';
 import {Link, usePathname} from '@/i18n/navigation';
 import {cn} from '@/lib/cn';
-import {trackContactCtaClick} from '@/lib/analytics/events';
+import {openContactModalOnClick} from './contact-link-click';
 import {
-  shouldOpenContactModalForClick,
   useContactModal,
 } from '@/components/contact/ContactModalContext';
 import {
@@ -213,23 +212,9 @@ export function CommandPalette({
                           item.active ? 'text-heading' : undefined
                         )}
                         onClick={(event) => {
-                          if (item.trackingPayload) {
-                            trackContactCtaClick(item.trackingPayload);
+                          if (!openContactModalOnClick(event, item, contactModal, () => close())) {
+                            close(false);
                           }
-
-                          if (
-                            item.trackingPayload &&
-                            contactModal &&
-                            !event.defaultPrevented &&
-                            shouldOpenContactModalForClick(event)
-                          ) {
-                            event.preventDefault();
-                            close();
-                            contactModal.openContactModal({href: item.href});
-                            return;
-                          }
-
-                          close(false);
                         }}
                       >
                         <span className="flex items-center gap-3">

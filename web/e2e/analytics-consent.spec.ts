@@ -16,6 +16,13 @@ async function expectAllOptionalRuntimesRequested(network: NetworkEvidence) {
   ).size).toBe(3);
 }
 
+async function expectContactDialogWithoutOptionalRuntime(page: Page, network: NetworkEvidence) {
+  await expectNoOptionalRuntime(page, network);
+  await page.locator('header').getByRole('link', {name: 'Contact me', exact: true}).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await expectNoOptionalRuntime(page, network);
+}
+
 function countGoogleEmissions(page: Page) {
   return page.evaluate(() => ({
     configs: (window.dataLayer ?? []).filter((entry) => {
@@ -144,11 +151,7 @@ test('acceptance persists, enables configured runtimes, and withdrawal disables 
     delivered: false,
     suppressed: true,
   });
-  await expectNoOptionalRuntime(page, network);
-
-  await page.locator('header').getByRole('link', {name: 'Contact me', exact: true}).click();
-  await expect(page.getByRole('dialog')).toBeVisible();
-  await expectNoOptionalRuntime(page, network);
+  await expectContactDialogWithoutOptionalRuntime(page, network);
   expect(network.unexpectedExternalRequests).toEqual([]);
 });
 
@@ -192,11 +195,7 @@ test('failed withdrawal persistence survives reload and blocks stale acceptance'
   await expect(page.getByText(
     'Optional measurement is disabled. You can allow it at any time.'
   )).toBeVisible();
-  await expectNoOptionalRuntime(page, network);
-
-  await page.locator('header').getByRole('link', {name: 'Contact me', exact: true}).click();
-  await expect(page.getByRole('dialog')).toBeVisible();
-  await expectNoOptionalRuntime(page, network);
+  await expectContactDialogWithoutOptionalRuntime(page, network);
 });
 
 test('withdrawing in another page blocks the previously accepted page', async ({page, context}) => {

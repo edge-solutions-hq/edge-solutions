@@ -6,9 +6,8 @@ import {cn} from '@/lib/cn';
 import {buttonClass} from '@/components/ui/Button';
 import {surfaceClass} from '@/components/ui/Surface';
 import {WindowChrome} from '@/components/ui/WindowChrome';
-import {trackContactCtaClick} from '@/lib/analytics/events';
+import {openContactModalOnClick} from './contact-link-click';
 import {
-  shouldOpenContactModalForClick,
   useContactModal,
 } from '@/components/contact/ContactModalContext';
 import {
@@ -36,6 +35,11 @@ export function MobileMenu({
   const navItems = getHeaderNavigationRenderItems(pathname, items, 'mobile_menu_nav');
   const contactAction = getHeaderNavigationContactAction(items, ctaLabel, 'mobile_menu_cta');
   const contactModal = useContactModal();
+
+  function openLink(event: React.MouseEvent<HTMLElement>, link: Parameters<typeof openContactModalOnClick>[1]) {
+    openContactModalOnClick(event, link, contactModal, () => toggleRef.current?.focus());
+    setOpen(false);
+  }
 
   React.useEffect(() => {
     if (!open) return;
@@ -97,25 +101,7 @@ export function MobileMenu({
                     'flex items-center gap-3 rounded px-3 py-3 font-mono text-sm text-foreground transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none',
                     item.active ? 'bg-surface-muted text-heading' : undefined
                   )}
-                  onClick={(event) => {
-                    if (item.trackingPayload) {
-                      trackContactCtaClick(item.trackingPayload);
-                    }
-
-                    if (
-                      item.trackingPayload &&
-                      contactModal &&
-                      !event.defaultPrevented &&
-                      shouldOpenContactModalForClick(event)
-                    ) {
-                      event.preventDefault();
-                      setOpen(false);
-                      toggleRef.current?.focus();
-                      contactModal.openContactModal({href: item.href});
-                    }
-
-                    setOpen(false);
-                  }}
+                  onClick={(event) => openLink(event, item)}
                 >
                   <span
                     className={item.active ? 'text-primary' : 'text-subtle-foreground'}
@@ -133,24 +119,7 @@ export function MobileMenu({
                 <Link
                   href={contactAction.href}
                   className={buttonClass({size: 'lg', className: 'w-full'})}
-                  onClick={(event) => {
-                    if (!event.defaultPrevented) {
-                      trackContactCtaClick(contactAction.trackingPayload);
-                    }
-
-                    if (
-                      contactModal &&
-                      !event.defaultPrevented &&
-                      shouldOpenContactModalForClick(event)
-                    ) {
-                      event.preventDefault();
-                      setOpen(false);
-                      toggleRef.current?.focus();
-                      contactModal.openContactModal({href: contactAction.href});
-                    }
-
-                    setOpen(false);
-                  }}
+                  onClick={(event) => openLink(event, contactAction)}
                 >
                   {contactAction.label}
                 </Link>

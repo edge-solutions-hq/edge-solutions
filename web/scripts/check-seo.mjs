@@ -1,6 +1,6 @@
 import {existsSync, readdirSync, readFileSync, statSync} from 'node:fs';
 import path from 'node:path';
-import {getLiveSeoSourceFacts} from './seo-source-facts.mjs';
+import {getLiveSeoSourceFacts, unsupportedServiceClaims} from './seo-source-facts.mjs';
 
 const root = process.cwd();
 const routeFacts = getLiveSeoSourceFacts({root});
@@ -90,7 +90,7 @@ function readGeneratedPage(pathname) {
   return null;
 }
 
-function assertPageHasLocaleAlternates(pathname) {
+function generatedPageAndRoute(pathname) {
   const generated = readGeneratedPage(pathname);
   const route = localizedRoutes.find((item) => item.path === pathname);
 
@@ -99,6 +99,11 @@ function assertPageHasLocaleAlternates(pathname) {
     `Generated page ${pathname} was not found. Run pnpm run build before check:seo.`
   );
   assert(route, `No route facts found for generated path ${pathname}`);
+  return {generated, route};
+}
+
+function assertPageHasLocaleAlternates(pathname) {
+  const {generated, route} = generatedPageAndRoute(pathname);
 
   for (const alternate of route.alternates.byLocale) {
     const hrefPattern = `${escapeRegExp(alternate.url)}${htmlAttributeValuePattern.slice(0, 0)}`;
@@ -123,14 +128,7 @@ function assertPageHasLocaleAlternates(pathname) {
 }
 
 function assertPageHasCanonical(pathname) {
-  const generated = readGeneratedPage(pathname);
-  const route = localizedRoutes.find((item) => item.path === pathname);
-
-  assert(
-    generated,
-    `Generated page ${pathname} was not found. Run pnpm run build before check:seo.`
-  );
-  assert(route, `No route facts found for generated path ${pathname}`);
+  const {generated, route} = generatedPageAndRoute(pathname);
   assert(
     new RegExp(
       `<link[^>]+rel=["']canonical["'][^>]+href=["']${escapeRegExp(route.canonicalUrl)}["'][^>]*>|<link[^>]+href=["']${escapeRegExp(route.canonicalUrl)}["'][^>]+rel=["']canonical["'][^>]*>`,
@@ -235,38 +233,8 @@ function assertPageHasPersonSchema(pathname) {
 }
 
 function assertServiceSchemaClaimSafety(service, pathname) {
-  const unsupportedProperties = [
-    'aggregateRating',
-    'award',
-    'awards',
-    'brand',
-    'certification',
-    'hasCredential',
-    'price',
-    'priceCurrency',
-    'priceRange',
-    'review',
-  ];
-
-  for (const property of unsupportedProperties) {
-    assert(
-      service[property] === undefined,
-      `Generated ${pathname} Service must not emit unsupported ${property} claims`
-    );
-  }
-
-  assert(
-    service.offers?.price === undefined,
-    `Generated ${pathname} Service offer must not emit unsupported price claims`
-  );
-  assert(
-    service.offers?.priceCurrency === undefined,
-    `Generated ${pathname} Service offer must not emit unsupported priceCurrency claims`
-  );
-  assert(
-    service.offers?.priceSpecification === undefined,
-    `Generated ${pathname} Service offer must not emit unsupported priceSpecification claims`
-  );
+  const claims = unsupportedServiceClaims(service);
+  assert(claims.length === 0, `Generated ${pathname} Service must not emit unsupported claims: ${claims.join(', ')}`);
 }
 
 function assertServicePageHasOfferTrackServiceSchema(route) {

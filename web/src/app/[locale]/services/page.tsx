@@ -1,6 +1,4 @@
-import type {Metadata} from 'next';
-import {setRequestLocale} from 'next-intl/server';
-import {getTranslations} from 'next-intl/server';
+import {metadataFromProfile, openLocalePage, type LocalePageProps} from '@/lib/site/locale-page';
 import {TrackedLink} from '@/components/ui/TrackedLink';
 import {surfaceClass} from '@/components/ui/Surface';
 import {getServicesDecisionItems, getServicesHubOfferCards} from '@/lib/offer/offer-presentation';
@@ -10,10 +8,6 @@ import {PromptLine} from '@/components/ui/WindowChrome';
 
 type ServicesHubOfferCard = ReturnType<typeof getServicesHubOfferCards>[number];
 type ServicesDecisionItem = ReturnType<typeof getServicesDecisionItems>[number];
-
-type Props = {
-  params: Promise<{locale: string}>;
-};
 
 function servicesDecisionItemClass(item: ServicesDecisionItem) {
   return [
@@ -44,16 +38,10 @@ function servicesOfferTitleClass(service: ServicesHubOfferCard) {
   ].join(' ');
 }
 
-export async function generateMetadata({params}: Props): Promise<Metadata> {
-  const {locale} = await params;
-  return getServicesPageProfile(locale).metadata;
-}
+export const generateMetadata = metadataFromProfile(getServicesPageProfile);
 
-export default async function ServicesIndexPage({params}: Props) {
-  const {locale} = await params;
-  setRequestLocale(locale);
-
-  const t = await getTranslations();
+export default async function ServicesIndexPage({params}: LocalePageProps) {
+  const {locale, t} = await openLocalePage(params);
   const decisionItems = getServicesDecisionItems(t);
   const services = getServicesHubOfferCards(t);
   const profile = getServicesPageProfile(locale, {translate: t});

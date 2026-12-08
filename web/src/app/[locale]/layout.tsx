@@ -1,4 +1,4 @@
-import type {Metadata} from 'next';
+import {metadataFromProfile} from '@/lib/site/locale-page';
 import {IBM_Plex_Sans, JetBrains_Mono} from 'next/font/google';
 import {NextIntlClientProvider, hasLocale} from 'next-intl';
 import {getMessages, setRequestLocale} from 'next-intl/server';
@@ -36,10 +36,7 @@ type Props = {
   params: Promise<{locale: string}>;
 };
 
-export async function generateMetadata({params}: Props): Promise<Metadata> {
-  const {locale} = await params;
-  return getRootLayoutProfile(locale).metadata;
-}
+export const generateMetadata = metadataFromProfile(getRootLayoutProfile);
 
 export default async function LocaleLayout({children, params}: Props) {
   const {locale} = await params;

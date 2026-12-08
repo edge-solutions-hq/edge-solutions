@@ -1,6 +1,4 @@
-import type {Metadata} from 'next';
-import {setRequestLocale} from 'next-intl/server';
-import {getTranslations} from 'next-intl/server';
+import {metadataFromProfile, openProfilePage, type LocalePageProps} from '@/lib/site/locale-page';
 import {ButtonLink} from '@/components/ui/Button';
 import {ExternalLinkButton} from '@/components/ui/ExternalLinkButton';
 import {surfaceClass} from '@/components/ui/Surface';
@@ -18,10 +16,6 @@ import {HeroPanes} from '@/components/home/HeroPanes';
 import {PromptLine, WindowChrome} from '@/components/ui/WindowChrome';
 
 type HomeOfferCard = ReturnType<typeof getHomeOfferCards>[number];
-
-type Props = {
-  params: Promise<{locale: string}>;
-};
 
 function homeOfferCardFrame() {
   return surfaceClass(
@@ -82,17 +76,10 @@ const homeSectionGap = 'mt-16 sm:mt-20 lg:mt-24';
 const homeSectionContentGap = 'mt-8';
 const profileSignals = ['experience', 'delivery', 'stack', 'aiStack'] as const;
 
-export async function generateMetadata({params}: Props): Promise<Metadata> {
-  const {locale} = await params;
-  return getHomePageProfile(locale).metadata;
-}
+export const generateMetadata = metadataFromProfile(getHomePageProfile);
 
-export default async function HomePage({params}: Props) {
-  const {locale} = await params;
-  setRequestLocale(locale);
-
-  const t = await getTranslations();
-  const profile = getHomePageProfile(locale);
+export default async function HomePage({params}: LocalePageProps) {
+  const {locale, t, profile} = await openProfilePage(params, getHomePageProfile);
   const serviceCards = getHomeOfferCards(t);
   const home = getHomePresentationModel(t);
 

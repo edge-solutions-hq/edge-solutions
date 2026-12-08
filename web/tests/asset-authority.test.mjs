@@ -1,10 +1,8 @@
 import {describe, it} from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
-import {register} from 'node:module';
+import './register-ts.mjs';
 import path from 'node:path';
-
-register('./ts-extension-resolver.mjs', import.meta.url);
 
 const {
   evaluateClaimAuthority,
