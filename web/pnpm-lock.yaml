@@ -90,7 +90,7 @@ importers:
         specifier: npm:typescript@^7.0.2
         version: typescript@7.0.2
       checks-not-prompts:
-        specifier: github:Gil-1/checks-not-prompts#fce2100b841b8135a00b1ef1e958b3b8058d1e1f
+        specifier: github:Gil-1/checks-not-prompts#v0.2.0
         version: https://codeload.github.com/Gil-1/checks-not-prompts/tar.gz/fce2100b841b8135a00b1ef1e958b3b8058d1e1f
       eslint:
         specifier: ^9
