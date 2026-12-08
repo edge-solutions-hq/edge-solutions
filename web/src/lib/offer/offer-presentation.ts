@@ -70,49 +70,37 @@ function assertSinglePrimaryOfferTrack() {
   }
 }
 
-export function getHeaderOfferNavItems(translate: Translate): HeaderOfferNavItem[] {
+function offerItems<Item>(item: (track: (typeof OFFER_TRACKS)[number]) => Item) {
   assertSinglePrimaryOfferTrack();
 
   return OFFER_TRACKS.map((track) => ({
-    href: track.path,
-    label: translate(track.navKey),
+    ...item(track),
     slug: track.slug,
     ...offerVisualPresentation(track.priorityRole),
   }));
+}
+
+function offerLink(track: (typeof OFFER_TRACKS)[number], translate: Translate) {
+  return {href: track.path, label: translate(track.titleKey)};
+}
+
+export function getHeaderOfferNavItems(translate: Translate): HeaderOfferNavItem[] {
+  return offerItems((track) => ({href: track.path, label: translate(track.navKey)}));
 }
 
 export function getHomeOfferCards(translate: Translate): HomeOfferCard[] {
-  assertSinglePrimaryOfferTrack();
-
-  return OFFER_TRACKS.map((track) => ({
-    href: track.path,
-    label: translate(track.titleKey),
-    description: translate(track.descriptionKey),
-    slug: track.slug,
-    ...offerVisualPresentation(track.priorityRole),
-  }));
+  return offerItems((track) => ({...offerLink(track, translate), description: translate(track.descriptionKey)}));
 }
 
 export function getServicesHubOfferCards(translate: Translate): ServicesHubOfferCard[] {
-  assertSinglePrimaryOfferTrack();
-
-  return OFFER_TRACKS.map((track) => ({
-    href: track.path,
-    label: translate(track.titleKey),
+  return offerItems((track) => ({
+    ...offerLink(track, translate),
     triggerLabel: translate(track.hubTriggerKey),
     description: translate(track.hubDescriptionKey),
     checkCue: translate(track.hubCheckKey),
-    slug: track.slug,
-    ...offerVisualPresentation(track.priorityRole),
   }));
 }
 
 export function getServicesDecisionItems(translate: Translate): ServicesDecisionItem[] {
-  assertSinglePrimaryOfferTrack();
-
-  return OFFER_TRACKS.map((track) => ({
-    slug: track.slug,
-    label: translate(track.decisionKey),
-    ...offerVisualPresentation(track.priorityRole),
-  }));
+  return offerItems((track) => ({label: translate(track.decisionKey)}));
 }

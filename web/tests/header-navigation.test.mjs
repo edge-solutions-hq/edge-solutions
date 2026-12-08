@@ -1,8 +1,6 @@
 import {describe, it} from 'node:test';
 import assert from 'node:assert/strict';
-import {register} from 'node:module';
-
-register(new URL('./ts-extension-resolver.mjs', import.meta.url));
+import './register-ts.mjs';
 
 const headerNavigation = await import('../src/lib/navigation/header-navigation.ts');
 const {hrefToTrackedTarget, isContactTarget} = await import('../src/lib/navigation/tracked-link-target.ts');

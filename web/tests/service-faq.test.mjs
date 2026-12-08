@@ -1,12 +1,10 @@
 import {describe, it} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {register} from 'node:module';
+import './register-ts.mjs';
 import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
-register('./ts-extension-resolver.mjs', import.meta.url);
-
 const {LOCALES} = await import('../src/i18n/routing.ts');
 const {OFFER_TRACK_SLUGS} = await import('../src/lib/offer/offer-tracks.ts');
 const {getServiceFaqItems} = await import('../src/lib/content/service-faq.ts');

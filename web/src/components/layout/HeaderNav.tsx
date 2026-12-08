@@ -1,14 +1,13 @@
 'use client';
 
 import {Link, usePathname} from '@/i18n/navigation';
-import {trackContactCtaClick} from '@/lib/analytics/events';
+import {openContactModalOnClick} from './contact-link-click';
 import {cn} from '@/lib/cn';
 import {
   getHeaderNavigationRenderItems,
   type HeaderNavigationItem,
 } from '@/lib/navigation/header-navigation';
 import {
-  shouldOpenContactModalForClick,
   useContactModal,
 } from '@/components/contact/ContactModalContext';
 
@@ -30,21 +29,7 @@ export function HeaderNav({items}: {items: HeaderNavigationItem[]}) {
               ? 'border-border bg-background text-heading after:absolute after:inset-x-0 after:top-0 after:h-0.5 after:bg-primary'
               : 'text-muted-foreground hover:bg-surface hover:text-heading'
           )}
-          onClick={(event) => {
-            if (item.trackingPayload) {
-              trackContactCtaClick(item.trackingPayload);
-            }
-
-            if (
-              item.trackingPayload &&
-              contactModal &&
-              !event.defaultPrevented &&
-              shouldOpenContactModalForClick(event)
-            ) {
-              event.preventDefault();
-              contactModal.openContactModal({href: item.href});
-            }
-          }}
+          onClick={(event) => openContactModalOnClick(event, item, contactModal)}
         >
           {item.label}
         </Link>

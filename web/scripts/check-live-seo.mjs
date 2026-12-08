@@ -1,4 +1,4 @@
-import {getLiveSeoSourceFacts} from './seo-source-facts.mjs';
+import {getLiveSeoSourceFacts, unsupportedServiceClaims} from './seo-source-facts.mjs';
 
 const {
   expectedUrls,
@@ -117,7 +117,7 @@ function hasSchemaType(item, type) {
   return Array.isArray(schemaType) ? schemaType.includes(type) : schemaType === type;
 }
 
-async function fetchTextAsset(url, {accept, expectedContentType}) {
+async function fetchLive(url, accept) {
   const response = await fetch(url, {
     headers: {
       accept,
@@ -128,7 +128,11 @@ async function fetchTextAsset(url, {accept, expectedContentType}) {
 
   assert(response.status === 200, `${url} returned HTTP ${response.status}`);
   assert(response.url === url, `${url} resolved to ${response.url}`);
+  return response;
+}
 
+async function fetchTextAsset(url, {accept, expectedContentType}) {
+  const response = await fetchLive(url, accept);
   const contentType = response.headers.get('content-type') ?? '';
   assert(
     expectedContentType.test(contentType),
@@ -223,17 +227,7 @@ async function checkSitemapXml() {
 
 async function checkLlmsTxt() {
   const llmsUrl = `${siteUrl}/llms.txt`;
-  const response = await fetch(llmsUrl, {
-    headers: {
-      accept: 'text/plain',
-      'user-agent': 'edge-solutions-live-seo-smoke/1.0',
-    },
-    redirect: 'follow',
-  });
-
-  assert(response.status === 200, `${llmsUrl} returned HTTP ${response.status}`);
-  assert(response.url === llmsUrl, `${llmsUrl} resolved to ${response.url}`);
-
+  const response = await fetchLive(llmsUrl, 'text/plain');
   const contentType = response.headers.get('content-type') ?? '';
   assert(/^text\/plain\b/i.test(contentType), `${llmsUrl} returned content-type "${contentType}"`);
 
@@ -388,35 +382,8 @@ function assertSchemaObject(objects, type, url) {
 }
 
 function assertClaimSafeServiceSchema(service, url) {
-  const unsupportedProperties = [
-    'aggregateRating',
-    'award',
-    'awards',
-    'brand',
-    'certification',
-    'hasCredential',
-    'price',
-    'priceCurrency',
-    'priceRange',
-    'review',
-  ];
-
-  for (const property of unsupportedProperties) {
-    assert(
-      service[property] === undefined,
-      `${url} Service JSON-LD must not emit unsupported ${property} claims`
-    );
-  }
-
-  assert(service.offers?.price === undefined, `${url} Service offer must not emit unsupported price claims`);
-  assert(
-    service.offers?.priceCurrency === undefined,
-    `${url} Service offer must not emit unsupported priceCurrency claims`
-  );
-  assert(
-    service.offers?.priceSpecification === undefined,
-    `${url} Service offer must not emit unsupported priceSpecification claims`
-  );
+  const claims = unsupportedServiceClaims(service);
+  assert(claims.length === 0, `${url} Service JSON-LD must not emit unsupported claims: ${claims.join(', ')}`);
 }
 
 function assertJsonLdGraph(html, route) {
@@ -485,17 +452,7 @@ function assertJsonLdGraph(html, route) {
 
 async function checkUrl(urlCheck) {
   const {url} = urlCheck;
-  const response = await fetch(url, {
-    headers: {
-      accept: 'text/html,application/xhtml+xml',
-      'user-agent': 'edge-solutions-live-seo-smoke/1.0',
-    },
-    redirect: 'follow',
-  });
-
-  assert(response.status === 200, `${url} returned HTTP ${response.status}`);
-  assert(response.url === url, `${url} resolved to ${response.url}`);
-
+  const response = await fetchLive(url, 'text/html,application/xhtml+xml');
   const robotsHeader = response.headers.get('x-robots-tag') ?? '';
   assert(!/\bnoindex\b/i.test(robotsHeader), `${url} has x-robots-tag noindex`);
 

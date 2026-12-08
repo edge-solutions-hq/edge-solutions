@@ -1,8 +1,7 @@
 import {describe, it} from 'node:test';
 import assert from 'node:assert/strict';
-import {register} from 'node:module';
+import './register-ts.mjs';
 
-register('./ts-extension-resolver.mjs', import.meta.url);
 const {buildLocaleAlternates, buildAbsoluteLocaleAlternates, buildLocalizedPageMetadata} = await import(
   '../src/lib/site/seo.ts'
 );

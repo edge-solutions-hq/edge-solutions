@@ -1,12 +1,7 @@
-import type {Metadata} from 'next';
-import {getTranslations, setRequestLocale} from 'next-intl/server';
+import {metadataFromProfile, openProfilePage, type LocalePageProps} from '@/lib/site/locale-page';
 import {JsonLd} from '@/components/seo/JsonLd';
 import {getPrivacyPolicyPageProfile} from '@/lib/site/page-profiles';
 import {site} from '@/lib/site/site';
-
-type Props = {
-  params: Promise<{locale: string}>;
-};
 
 const privacySectionKeys = [
   'whoWeAre',
@@ -20,17 +15,10 @@ const privacySectionKeys = [
   'lastUpdated',
 ] as const;
 
-export async function generateMetadata({params}: Props): Promise<Metadata> {
-  const {locale} = await params;
-  return getPrivacyPolicyPageProfile(locale).metadata;
-}
+export const generateMetadata = metadataFromProfile(getPrivacyPolicyPageProfile);
 
-export default async function PrivacyPolicyPage({params}: Props) {
-  const {locale} = await params;
-  setRequestLocale(locale);
-
-  const t = await getTranslations();
-  const profile = getPrivacyPolicyPageProfile(locale);
+export default async function PrivacyPolicyPage({params}: LocalePageProps) {
+  const {t, profile} = await openProfilePage(params, getPrivacyPolicyPageProfile);
   const sections = privacySectionKeys.map((key) => ({
     key,
     title: t(`privacy.sections.${key}.title`),

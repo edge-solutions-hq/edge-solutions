@@ -1,8 +1,7 @@
 import {describe, it} from 'node:test';
 import assert from 'node:assert/strict';
-import {register} from 'node:module';
+import './register-ts.mjs';
 
-register('./ts-extension-resolver.mjs', import.meta.url);
 const {buildLocalizedPageMetadata} = await import('../src/lib/site/seo.ts');
 const {isPublicAssetApproved} = await import('../src/lib/content/asset-authority.ts');
 const {site} = await import('../src/lib/site/site.ts');

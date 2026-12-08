@@ -462,3 +462,26 @@ export function getLiveSeoSourceFacts({root = defaultRoot} = {}) {
     stripLocalizedPathPrefix: (pathname) => stripLocalizedPathPrefix(pathname, locales),
   };
 }
+
+const serviceClaims = [
+  'aggregateRating',
+  'award',
+  'awards',
+  'brand',
+  'certification',
+  'hasCredential',
+  'price',
+  'priceCurrency',
+  'priceRange',
+  'review',
+];
+const offerClaims = ['price', 'priceCurrency', 'priceSpecification'];
+
+export function unsupportedServiceClaims(service) {
+  return [
+    ...serviceClaims.filter((property) => service[property] !== undefined),
+    ...offerClaims
+      .filter((property) => service.offers?.[property] !== undefined)
+      .map((property) => `offers.${property}`),
+  ];
+}

@@ -1,6 +1,4 @@
-import type {Metadata} from 'next';
-import {setRequestLocale} from 'next-intl/server';
-import {getTranslations} from 'next-intl/server';
+import {metadataFromProfile, openProfilePage, type LocalePageProps} from '@/lib/site/locale-page';
 import {ContactForm} from './ContactForm';
 import {Card} from '@/components/ui/Card';
 import {Surface} from '@/components/ui/Surface';
@@ -8,21 +6,10 @@ import {PromptLine, WindowChrome} from '@/components/ui/WindowChrome';
 import {getContactPageProfile} from '@/lib/site/page-profiles';
 import {JsonLd} from '@/components/seo/JsonLd';
 
-type Props = {
-  params: Promise<{locale: string}>;
-};
+export const generateMetadata = metadataFromProfile(getContactPageProfile);
 
-export async function generateMetadata({params}: Props): Promise<Metadata> {
-  const {locale} = await params;
-  return getContactPageProfile(locale).metadata;
-}
-
-export default async function ContactPage({params}: Props) {
-  const {locale} = await params;
-  setRequestLocale(locale);
-
-  const t = await getTranslations();
-  const profile = getContactPageProfile(locale);
+export default async function ContactPage({params}: LocalePageProps) {
+  const {t, profile} = await openProfilePage(params, getContactPageProfile);
 
   return (
     <div className="grid gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-start">
