@@ -26,5 +26,10 @@
   },
   "adrs": [
     "docs/adr"
-  ]
+  ],
+  "setup": {
+    "ci": [
+      "corepack pnpm run check"
+    ]
+  }
 }
