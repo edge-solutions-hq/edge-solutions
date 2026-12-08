@@ -1,4 +1,4 @@
-# 5. Ban code comments
+# Ban code comments
 
 ## Context
 

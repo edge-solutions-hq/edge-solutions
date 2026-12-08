@@ -1,4 +1,4 @@
-# 3. Always prefix locale URLs and own hreflang in page metadata
+# Always prefix locale URLs and own hreflang in page metadata
 
 ## Context
 
