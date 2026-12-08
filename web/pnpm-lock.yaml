@@ -90,8 +90,8 @@ importers:
         specifier: npm:typescript@^7.0.2
         version: typescript@7.0.2
       checks-not-prompts:
-        specifier: github:Gil-1/checks-not-prompts#v0.2.0
-        version: https://codeload.github.com/Gil-1/checks-not-prompts/tar.gz/fce2100b841b8135a00b1ef1e958b3b8058d1e1f
+        specifier: github:Gil-1/checks-not-prompts#v0.3.0
+        version: https://codeload.github.com/Gil-1/checks-not-prompts/tar.gz/7e7e6162432ab86b03c2105c8c122bf4bde48133
       eslint:
         specifier: ^9
         version: 9.39.4(jiti@2.7.0)
@@ -1352,9 +1352,9 @@ packages:
   character-reference-invalid@2.0.1:
     resolution: {integrity: sha512-iBZ4F4wRbyORVsu0jPV7gXkOsGYjGHPmAyv+HiHG8gi5PtC9KI2j1+v8/tlibRvjoWX027ypmG/n0HtO5t7unw==}
 
-  checks-not-prompts@https://codeload.github.com/Gil-1/checks-not-prompts/tar.gz/fce2100b841b8135a00b1ef1e958b3b8058d1e1f:
-    resolution: {gitHosted: true, tarball: https://codeload.github.com/Gil-1/checks-not-prompts/tar.gz/fce2100b841b8135a00b1ef1e958b3b8058d1e1f}
-    version: 0.2.0
+  checks-not-prompts@https://codeload.github.com/Gil-1/checks-not-prompts/tar.gz/7e7e6162432ab86b03c2105c8c122bf4bde48133:
+    resolution: {gitHosted: true, integrity: sha512-+4WnAeAPlONB0yYkyV0xAKn6OKG7p2tuu7QRv7qeeZQDLfh5dChb0B5gzFgiOoNGnFyLFqgXwdB5wjeBMJ37Ww==, tarball: https://codeload.github.com/Gil-1/checks-not-prompts/tar.gz/7e7e6162432ab86b03c2105c8c122bf4bde48133}
+    version: 0.3.0
     engines: {node: '>=22'}
     hasBin: true
 
@@ -2482,6 +2482,7 @@ packages:
 
   po-parser@2.2.0:
     resolution: {integrity: sha512-NdTrKgh0oO7+y+RFX8KKhOB438x/j94UGXEFzl/7pHH0JjWSn42iJ9tgmPksIO6n1JKDHmNDcejPJfKspljB9g==}
+    deprecated: Moved to @eloqnt/po-parser, which continues from 2.2.1 with the same API
 
   possible-typed-array-names@1.1.0:
     resolution: {integrity: sha512-/+5VFTchJDoVj3bhoqi6UeymcD00DAwb1nJwamzPvHEszJ4FpF6SNNbUbOS8yI56qHzdV8eK0qEfOSiodkTdxg==}
@@ -2660,6 +2661,10 @@ packages:
   side-channel@1.1.1:
     resolution: {integrity: sha512-6x6dK6zJdpTzF4sQeNYxwtvBzf6Eg4GtlesS94HOvTudUeyK2WXAaIfmDgsyslYrRBeFIlsi54AYsFGUuhmvrQ==}
     engines: {node: '>= 0.4'}
+
+  smol-toml@1.9.1:
+    resolution: {integrity: sha512-j7WyPdf0CJoutMzMoPLF/bVXHtKZIT9Rb4eGeEbWw8X2t5oirjPgpL+OpaENZrILYaXqYwnVH+qgUwVbl+pUJQ==}
+    engines: {node: '>= 18'}
 
   source-map-js@1.2.2:
     resolution: {integrity: sha512-KGj/8Y43x35aZVDtt+J4mK1hoLGHULMYfSkODJNQjNDC3oW1PqPoxMwo0pLUsWM/UEGzON/NxeHywEfNXNP3Vw==}
@@ -3882,10 +3887,11 @@ snapshots:
 
   character-reference-invalid@2.0.1: {}
 
-  checks-not-prompts@https://codeload.github.com/Gil-1/checks-not-prompts/tar.gz/fce2100b841b8135a00b1ef1e958b3b8058d1e1f:
+  checks-not-prompts@https://codeload.github.com/Gil-1/checks-not-prompts/tar.gz/7e7e6162432ab86b03c2105c8c122bf4bde48133:
     dependencies:
       '@typescript/typescript6': 6.0.2
       jscpd: 5.4.3
+      smol-toml: 1.9.1
       yaml: 2.9.1
 
   client-only@0.0.1: {}
@@ -5734,6 +5740,8 @@ snapshots:
       side-channel-list: 1.0.1
       side-channel-map: 1.0.1
       side-channel-weakmap: 1.0.2
+
+  smol-toml@1.9.1: {}
 
   source-map-js@1.2.2: {}
 

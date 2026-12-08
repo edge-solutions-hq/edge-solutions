@@ -69,6 +69,9 @@ jobs:
       - name: ADR names follow their titles
         run: corepack pnpm exec checks-not-prompts adr-names
 
+      - name: Setup meets the minimum
+        run: corepack pnpm exec checks-not-prompts setup
+
       - name: Run full gate
         run: corepack pnpm run check
 
